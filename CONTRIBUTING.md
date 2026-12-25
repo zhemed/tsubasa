@@ -1,5 +1,9 @@
 # Contributing
 
+This repository (`zhemed/tsubasa`) is independently maintained from
+[AFK-in-RL/tsubasa](https://github.com/AFK-in-RL/tsubasa); see
+[ops-docs/INDEPENDENCE.md](ops-docs/INDEPENDENCE.md).
+
 Reports with numbers are as welcome as code: what you ran, on what, and what
 came out. Several fixes in this project began as one.
 
@@ -17,13 +21,14 @@ For code:
 
 ## What you agree to by sending a change
 
-The project is under the [PolyForm Noncommercial License 1.0.0](LICENSE), and
-the author also gives separate licences for commercial use. So that a change
-from outside can be part of both, by opening a pull request you state that:
+This repository is distributed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). By opening a pull request you
+state that:
 
 1. the change is your own work, or you have the right to submit it; and
-2. the author may use, change and distribute it under this project's licence
-   and under any other terms, commercial licences included.
+2. the maintainers of this repository may use, change and distribute it under
+   this repository's licence.
 
 You keep the copyright of what you wrote. The pull request template asks you
-to tick a box saying so.
+to tick a box saying so. Commercial licensing of the original project remains
+with its author, AFK-in-RL; this repository grants no commercial licence.

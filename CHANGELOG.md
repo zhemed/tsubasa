@@ -1,5 +1,16 @@
 # Changelog
 
+## 310.34+own.1 — 2026-12-25
+
+First build of this repository's independently maintained line, based on
+upstream 310.34 (commit `d6cf4c0`).
+
+- Own version line `310.34+own.N`, with `version/VERSION` as the version source.
+- Linux-only release workflow (amd64, arm64) driven by tags `v310.34-own.N`.
+- Independence, version and build documents under `ops-docs/`.
+- README/CONTRIBUTING updated for this repository's licence and contribution
+  terms; the stars chart is drawn from this repository.
+
 A version is two numbers, as 300.01. The first is the generation of the wire
 formats: releases of one generation work together, and it moves, by ten, when
 both ends have to be upgraded. The second counts the builds of that

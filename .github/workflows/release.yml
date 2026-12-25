@@ -1,0 +1,44 @@
+name: release
+
+# Tag-driven Linux release. The tag must agree with version/VERSION:
+#   310.34+own.1  ->  v310.34-own.1
+
+on:
+  push:
+    tags: ["v*-own.*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Check tag against version/VERSION
+        shell: bash
+        run: |
+          version=$(tr -d ' \r\n' < version/VERSION)
+          tag="v${version/+own./-own.}"
+          if [ "$tag" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::version/VERSION is $version (tag $tag), but the pushed tag is $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build Linux release archives
+        run: deploy/build-release.sh "$VERSION" linux/amd64 linux/arm64
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/SHA256SUMS-* \
+            --title "tsubasa $VERSION" --generate-notes

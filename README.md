@@ -9,6 +9,11 @@
 
 # tsubasa
 
+> **Self-maintained.** This repository, `zhemed/tsubasa`, is independently
+> maintained from [AFK-in-RL/tsubasa](https://github.com/AFK-in-RL/tsubasa),
+> aligned with upstream 310.34 (2026-12-24). It does not follow upstream; see
+> [ops-docs/INDEPENDENCE.md](ops-docs/INDEPENDENCE.md).
+
 **A UDP tunnel for bad network paths.** tsubasa carries traffic between two
 machines you run, across links that lose packets, reorder them, drop packets
 of certain sizes, or block UDP altogether, and keeps it moving where an
@@ -177,9 +182,9 @@ sudo tools/lossbench/lossbench.sh ./tsubasa-tun ./yamabiko
 
 ## Quick start
 
-Take the archive for your system from the
-[releases](https://github.com/AFK-in-RL/tsubasa/releases), or build with Go
-1.27.3 or later:
+Take a Linux archive (amd64 or arm64) from the
+[releases](https://github.com/zhemed/tsubasa/releases), or build with Go
+1.27.3 or later (other systems build from source):
 
 ```sh
 go build ./cmd/...
@@ -294,6 +299,9 @@ builds release archives.
 - **[THREAT-MODEL.md](THREAT-MODEL.md)**: what is defended against and what is
   not.
 - **[CHANGELOG.md](CHANGELOG.md)**: what changed, and what 1.x promises to keep.
+- **[Independent maintenance](ops-docs/INDEPENDENCE.md)**, **[versions and
+  releases](ops-docs/VERSION.md)** and **[building](ops-docs/BUILD.md)**: how
+  this repository is kept and released.
 
 ## Limits
 
@@ -344,8 +352,8 @@ or have permission to use.
 - A channel, for releases and notices: <https://t.me/tsubasafly>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AFK-in-RL/tsubasa/stats/stars-dark.svg">
-  <img src="https://raw.githubusercontent.com/AFK-in-RL/tsubasa/stats/stars.svg" alt="tsubasa: stars and forks over time" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhemed/tsubasa/stats/stars-dark.svg">
+  <img src="https://raw.githubusercontent.com/zhemed/tsubasa/stats/stars.svg" alt="tsubasa: stars and forks over time" width="100%">
 </picture>
 
 ## License
@@ -357,13 +365,17 @@ use, change and pass on tsubasa for a noncommercial purpose, such as
 personal study, research and experiments, or a hobby project, and so may
 charities, schools, public research organisations and government
 institutions. Any commercial use, including use inside a company or a paid
-service built on it, needs a separate licence from the author: ask through
-this repository's issues. Copies passed on carry the licence and the
-`Required Notice:` line in [NOTICE](NOTICE).
+service built on it, needs a separate licence from the original author,
+AFK-in-RL: ask through the
+[upstream repository's issues](https://github.com/AFK-in-RL/tsubasa/issues).
+This repository grants no commercial licence. Copies passed on carry the
+licence and the `Required Notice:` line in [NOTICE](NOTICE).
 
 The libraries it is built from keep their own licences (BSD-style: the Go
 standard library and golang.org/x); each release archive lists them, with
 their texts, in `THIRD-PARTY-LICENSES.txt`.
 
-If you send a change, you agree that the author may distribute it under these
-terms and under any other terms, commercial licences included.
+If you send a change, you agree that it is your own work or you have the
+right to submit it, and that this repository's maintainers may use, change
+and distribute it under this repository's licence. Sending a change to the
+upstream project is governed by the upstream project's contribution terms.

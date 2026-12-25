@@ -3,15 +3,15 @@
 #
 # Build the release archives for one version.
 # Usage: deploy/build-release.sh VERSION [os/arch ...]
-#        (default targets: linux/amd64 linux/arm64 windows/amd64 darwin/arm64
-#        freebsd/amd64 freebsd/arm64)
+#        (default targets in this repository: linux/amd64 linux/arm64)
 # Environment: PANEL_DIR, the desktop panel as `flutter build windows --release`
 #        leaves it in gui/build/windows/x64/runner/Release: a Windows archive
 #        with yamabiko in it carries the panel beside it, and is not built
 #        without. WINTUN_DIR, the wintun folder of
 #        https://www.wintun.net/builds/wintun-0.14.1.zip: a Windows archive
 #        carries its wintun.dll, which the network adapter needs, and is not
-#        built without.
+#        built without. Only an explicitly requested Windows target needs
+#        WINTUN_DIR; this repository's own releases are Linux only.
 #
 # Output: dist/tsubasa-VERSION-OS-ARCH.tar.gz (.zip for Windows, which package
 # managers there unpack), each holding the four commands
@@ -30,7 +30,7 @@ cd "$(dirname "$0")/.."
 version=${1:?usage: deploy/build-release.sh VERSION [os/arch ...]}
 shift
 targets=("$@")
-[ ${#targets[@]} -eq 0 ] && targets=(linux/amd64 linux/arm64 windows/amd64 darwin/arm64 freebsd/amd64 freebsd/arm64)
+[ ${#targets[@]} -eq 0 ] && targets=(linux/amd64 linux/arm64)
 
 cmds=(tsubasa-client tsubasa-server tsubasa-middle tsubasa-tun)
 ldflags="-s -w -X github.com/AFK-in-RL/tsubasa/version.Version=${version}"

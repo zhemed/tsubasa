@@ -138,7 +138,7 @@ def main():
     stars = sorted(when(s["starred_at"]) for s in fetch(path + "/stargazers", "application/vnd.github.star+json"))
     forks = sorted(when(f["created_at"]) for f in fetch(path + "/forks"))
     releases = sorted((when(r["published_at"]), r["tag_name"]) for r in fetch(path + "/releases") if not r["draft"])
-    if not stars or not releases:
+    if not releases:
         sys.exit("nothing to draw")
     light, dark = draw(path.split("/")[1], releases[0][0], stars, forks, releases, dt.datetime.now(dt.timezone.utc))
     os.makedirs(sys.argv[1], exist_ok=True)

@@ -21,11 +21,12 @@ import (
 //	go build -ldflags "-X github.com/AFK-in-RL/tsubasa/version.Version=300.01" ./cmd/...
 //
 // and a build from the tree has the generation and no number. Releases before
-// 300.01 were semantic versions, the last of them 1.0.0-rc.3.
+// 300.01 were semantic versions, the last of them 1.0.0-rc.3. This
+// repository's own line is 310.34+own.N; see ops-docs/VERSION.md.
 //
 // What two ends need in common is still what they settle in the handshake
 // (crypto.Version and the capabilities), not this.
-var Version = "310-dev"
+var Version = "310.34+own-dev"
 
 // String is the line a command prints for -version. Its last item is what does
 // the error correction's arithmetic on this processor (gfni512, gfni, avx2,

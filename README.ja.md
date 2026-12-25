@@ -9,6 +9,11 @@
 
 # tsubasa
 
+> **独立メンテナンス**：このリポジトリ `zhemed/tsubasa` は
+> [AFK-in-RL/tsubasa](https://github.com/AFK-in-RL/tsubasa)（ベースライン 310.34、2026-12-24）から
+> 独立して保守しています。上流は追従しません。詳細は
+> [ops-docs/INDEPENDENCE.md](ops-docs/INDEPENDENCE.md)（中国語）を参照してください。
+
 **質の悪いネットワーク経路のための UDP トンネルです。** パケットを失う、順序を入れ替える、特定のサイズのパケットを落とす、UDP をまるごと通さない。そうしたリンクを越えて、自分で運用する 2 台のマシンの間で通信を運び、普通のトンネルが止まってしまうところでも流れ続けるようにします。運ぶのは 1 つのアプリケーションの UDP（WireGuard のピア、ゲーム、QUIC のサービスなど）でも、VPN としてマシンのすべての IP 通信でもかまいません。
 
 部品ではなく、自分のコンピュータで使う VPN クライアントが欲しい場合は、**[yamabiko](https://github.com/AFK-in-RL/yamabiko/blob/main/README.ja.md)** を使ってください。tsubasa の上に作られていて、ネットワークアダプタ、スプリットルーティング、デスクトップパネルを備えています。
@@ -50,7 +55,7 @@ tsubasa は再送を待ちません。少し余分に送っておくことで受
 
 ## はじめかた
 
-[リリース](https://github.com/AFK-in-RL/tsubasa/releases)から使っているシステム用のアーカイブを取るか、Go 1.27.3 以降でビルドします。
+[リリース](https://github.com/zhemed/tsubasa/releases)から Linux 用アーカイブ（amd64 / arm64）を取るか、Go 1.27.3 以降でビルドします（Linux 以外はソースからビルド）。
 
 ```sh
 go build ./cmd/...
@@ -131,6 +136,8 @@ tsubasa はどのプロセッサでも動き、古いものでも十分に使え
 - **[PROTOCOL.md](PROTOCOL.md)**（英語）：ワイヤフォーマット。別の実装を書く人向けです。
 - **[THREAT-MODEL.md](THREAT-MODEL.md)**（英語）：何を防ぎ、何を防がないか。
 - **[CHANGELOG.md](CHANGELOG.md)**（英語）：変更点と、1.x で守ること。
+- **[独立メンテナンス](ops-docs/INDEPENDENCE.md)** と
+  **[バージョンとリリース](ops-docs/VERSION.md)**（中国語）：このリポジトリの保守とリリースの規則。
 
 ## 制限事項
 
@@ -155,14 +162,14 @@ tsubasa はどのプロセッサでも動き、古いものでも十分に使え
 - お知らせチャンネル（リリースと通知）: <https://t.me/tsubasafly>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AFK-in-RL/tsubasa/stats/stars-dark.svg">
-  <img src="https://raw.githubusercontent.com/AFK-in-RL/tsubasa/stats/stars.svg" alt="tsubasa: スターとフォークの推移" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhemed/tsubasa/stats/stars-dark.svg">
+  <img src="https://raw.githubusercontent.com/zhemed/tsubasa/stats/stars.svg" alt="tsubasa: スターとフォークの推移" width="100%">
 </picture>
 
 ## ライセンス
 
-[PolyForm Noncommercial License 1.0.0](LICENSE)（`PolyForm-Noncommercial-1.0.0`）です。ソースコードは公開していますが、オープンソースライセンスではありません。概要は次のとおりです（効力を持つのはライセンス本文です）。個人の学習、研究や実験、趣味のプロジェクトなど、非商用の目的であれば、誰でも tsubasa を使い、改変し、配布できます。慈善団体、教育機関、公的研究機関、政府機関も同様です。企業内での利用や、これを使った有料サービスを含む商用利用には、作者からの別途のライセンスが必要です。このリポジトリの Issues でお問い合わせください。配布する複製には、ライセンスと [NOTICE](NOTICE) の `Required Notice:` 行を含めてください。
+[PolyForm Noncommercial License 1.0.0](LICENSE)（`PolyForm-Noncommercial-1.0.0`）です。ソースコードは公開していますが、オープンソースライセンスではありません。概要は次のとおりです（効力を持つのはライセンス本文です）。個人の学習、研究や実験、趣味のプロジェクトなど、非商用の目的であれば、誰でも tsubasa を使い、改変し、配布できます。慈善団体、教育機関、公的研究機関、政府機関も同様です。企業内での利用や、これを使った有料サービスを含む商用利用には、原作者 AFK-in-RL からの別途のライセンスが必要です。[上流リポジトリの Issues](https://github.com/AFK-in-RL/tsubasa/issues) でお問い合わせください。このリポジトリは商用ライセンスを付与しません。配布する複製には、ライセンスと [NOTICE](NOTICE) の `Required Notice:` 行を含めてください。
 
 tsubasa が使うライブラリは、それぞれ自身のライセンスに従います（Go 標準ライブラリと golang.org/x は BSD 系）。各リリースアーカイブの `THIRD-PARTY-LICENSES.txt` に、その一覧と本文があります。
 
-変更を送った場合、作者がそれをこのライセンスの条件でも、商用ライセンスを含む他の条件でも配布できることに同意したことになります。
+変更を送った場合、それは自分の作品であるか送る権利があること、および本リポジトリのメンテナーがこのリポジトリのライセンスの下でそれを利用・変更・再配布できることに同意したことになります。上流プロジェクトへの変更の送付は、上流の貢献条件に従います。
